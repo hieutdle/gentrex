@@ -64,7 +64,7 @@ a paragraph that give different zygosities.
 
 A report is made in five steps:
 
-![The five steps of the generator. Code and a seed sample the case, with one of the report templates, and write the truth file. An LLM writes the report's free text, code fills the template's HTML with the truth and that text, and Chrome renders it as a PDF. check.py compares the PDF text with the truth file, and a case that fails is written again. The PDFs that pass are scanned at two levels with Pillow, so each report comes as a native, scan or fax PDF, all with one truth file.](../images/benchmark-generator.svg)
+![The five steps of the generator. Code and a seed sample the case from four downloaded reference files, ClinVar, HGNC, MONDO and HPO with its annotations, and write the truth file. An LLM writes six pieces of free text, such as the summary and the interpretation. Code prints the values of the truth, the distractors, the IDs and dates into the template's HTML, and Chrome renders it as a PDF. check.py compares the PDF text with the truth file, and a case that fails is written again. The PDFs that pass are scanned at two levels with Pillow, so each report comes as a native, scan or fax PDF, all with one truth file.](../images/benchmark-generator.svg)
 
 ## Step 1: Sample the case
 

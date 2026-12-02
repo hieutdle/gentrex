@@ -1,0 +1,5 @@
+,Model,GPUs,Seconds per report
+native,"cambridgeltl/SapBERT-from-PubMedBERT-fulltext, google/embeddinggemma-2",0,0.16
+"native, no select","cambridgeltl/SapBERT-from-PubMedBERT-fulltext, google/embeddinggemma-2",0,0.16
+scan,"cambridgeltl/SapBERT-from-PubMedBERT-fulltext, google/embeddinggemma-2",0,0.16
+fax,"cambridgeltl/SapBERT-from-PubMedBERT-fulltext, google/embeddinggemma-2",0,0.16

@@ -1,0 +1,5 @@
+,Wrong reports,Missed P/LP variant,Missed other variant,Extra variant,Actionable ACMG flip,Other ACMG error,Wrong zygosity / CN,Wrong result / karyotype
+native,72,3,8,61,6,1,0,18
+"native, no select",75,4,8,63,6,1,1,19
+scan,45,3,1,51,6,1,0,4
+fax,46,4,1,50,7,0,0,6

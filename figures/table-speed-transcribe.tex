@@ -1,0 +1,10 @@
+\begin{tabular}{llllllllll}
+\toprule
+ & Model & GPUs & Pages sent to OCR, \% & Seconds per report & Pages per minute & Requests per report & Tokens read per report & Tokens written per report & Model loading, s \\
+\midrule
+native & lightonai/LightOnOCR-3-4B & 1 & 0 & 0.560000 & 606 & 0.000000 & 0 & 0 & 125.000000 \\
+native, no select & lightonai/LightOnOCR-3-4B & 1 & 0 & 0.560000 & 603 & 0.000000 & 0 & 0 & 120.000000 \\
+scan & lightonai/LightOnOCR-3-4B & 1 & 100 & 4.120000 & 82 & 5.600000 & 17661 & 3389 & 125.000000 \\
+fax & lightonai/LightOnOCR-3-4B & 1 & 100 & 2.710000 & 124 & 5.600000 & 17661 & 3309 & 120.000000 \\
+\bottomrule
+\end{tabular}

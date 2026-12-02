@@ -1,0 +1,5 @@
+,Values that reached it,"Recall, %","Precision, %","F1, %","Value recall over all stated values, %","Exact-match value F1, %"
+native,8565,95.0,94.1,94.6,95.0,92.3
+"native, no select",8555,95.0,93.5,94.3,95.0,92.1
+scan,8585,95.7,94.7,95.2,95.5,93.2
+fax,8553,95.8,94.7,95.2,95.3,93.1

@@ -1,0 +1,5 @@
+,Model,GPUs,"Pages sent to OCR, %",Seconds per report,Pages per minute,Requests per report,Tokens read per report,Tokens written per report,"Model loading, s"
+native,lightonai/LightOnOCR-3-4B,1,0,0.56,606,0.0,0,0,125.0
+"native, no select",lightonai/LightOnOCR-3-4B,1,0,0.56,603,0.0,0,0,120.0
+scan,lightonai/LightOnOCR-3-4B,1,100,4.12,82,5.6,17661,3389,125.0
+fax,lightonai/LightOnOCR-3-4B,1,100,2.71,124,5.6,17661,3309,120.0

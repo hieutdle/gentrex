@@ -1,0 +1,5 @@
+,Model,GPUs,Seconds per report,Pages per minute,"Request, median s (90th percentile)",Requests per report,Tokens read per report,Tokens written per report,"Model loading, s"
+native,google/gemma-4-26B-A4B-it,1,1.17,148,4.59 (6.78),1.0,4530,487,
+"native, no select",google/gemma-4-26B-A4B-it,1,1.28,264,4.89 (7.29),1.0,5827,489,205.0
+scan,google/gemma-4-26B-A4B-it,1,1.19,141,4.72 (6.95),1.0,4958,482,
+fax,google/gemma-4-26B-A4B-it,1,1.17,143,4.66 (6.82),1.0,4873,481,

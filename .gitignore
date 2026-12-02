@@ -242,3 +242,6 @@ serving/
 !/evaluation/minerva/*.lsf
 # Skills that an assistant tool writes into the folder.
 skills/
+# The thesis: the HPI template folder with its text, and the PDF that
+# `make thesis` writes.
+/HPI___Bachelor_and_Master_Thesis_Template__3_/

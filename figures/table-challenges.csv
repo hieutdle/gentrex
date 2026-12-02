@@ -1,0 +1,9 @@
+,Reports,"Accuracy with it, %","Accuracy without it, %","Difference, points",Fisher p,Holm-adjusted p
+"Older symbols, one-letter HGVS, rare dates",51,68.6,77.5,-8.9,p=0.207,p=1.000
+Absent or uncertain features,51,70.6,77.1,-6.5,p=0.368,p=1.000
+IDs that look alike,52,71.2,77.0,-5.9,p=0.375,p=1.000
+Genes and variants that aren't findings,52,75.0,76.2,-1.2,p=0.859,p=1.000
+Findings on a late page,52,78.8,75.4,+3.4,p=0.722,p=1.000
+Values left out or not provided,52,78.8,75.4,+3.4,p=0.722,p=1.000
+A relative's features,51,80.4,75.1,+5.3,p=0.476,p=1.000
+Variant table split across pages,49,81.6,74.9,+6.7,p=0.364,p=1.000

@@ -1,0 +1,19 @@
+\begin{tabular}{lllll}
+\toprule
+ & native & native, no select & scan & fax \\
+\midrule
+Report accuracy, \% & 76.0 & 75.0 & 85.0 & 84.7 \\
+Completed reports, \% & 100.0 & 100.0 & 100.0 & 100.0 \\
+GPU-hours per 1,000 reports & 0.520000 & 0.510000 & 1.510000 & 1.120000 \\
+Seconds per report & 2.000000 & 2.000000 & 5.600000 & 4.200000 \\
+of which transcribe & 0.600000 & 0.600000 & 4.100000 & 2.700000 \\
+of which select & 0.100000 &  & 0.100000 & 0.100000 \\
+of which extract & 1.200000 & 1.300000 & 1.200000 & 1.200000 \\
+of which normalize & 0.200000 & 0.200000 & 0.200000 & 0.200000 \\
+Extract request, median s (90th percentile) & 4.59 (6.78) & 4.89 (7.29) & 4.72 (6.95) & 4.66 (6.82) \\
+Tokens read per report & 14224 & 5827 & 33933 & 33601 \\
+Tokens written per report & 504 & 489 & 3888 & 3807 \\
+Model loading, s per run & 365 & 325 & 360 & 335 \\
+Failed files & 0 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,5 @@
+,Fields,Controlled enums,Verbatim _raw fields,Examples
+Patient and specimen,8,0,0,"MRN, DOB, sex, specimen, collection and received dates"
+Test and report,9,2,1,"Test name and type, report date, overall result, karyotype, genome build"
+Variants (per finding),19,4,6,"Gene, transcript, HGVS c./p., copy number, ACMG class, zygosity, page"
+Clinical features (per feature),2,0,0,Verbatim symptom text and presence or absence flag

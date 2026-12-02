@@ -1,0 +1,5 @@
+,Seconds per report,"1,000 reports, 1 GPU","1 million reports, 1 GPU","1 million reports, 10 GPUs"
+native,2.0,0.6 hours,561 hours (23 days),56 hours (2.3 days)
+"native, no select",2.0,0.6 hours,554 hours (23 days),55 hours (2.3 days)
+scan,5.6,1.6 hours,"1,558 hours (65 days)",156 hours (6.5 days)
+fax,4.2,1.2 hours,"1,160 hours (48 days)",116 hours (4.8 days)

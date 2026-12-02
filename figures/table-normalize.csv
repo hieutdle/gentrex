@@ -1,0 +1,13 @@
+,Values,"End to end, % (95% CI)",Source already wrong,"Given a right source, % (95% CI)"
+Date of birth,300,98.7 (96.6–99.5),4,100.0 (98.7–100.0)
+Collection date,300,97.3 (94.8–98.6),8,100.0 (98.7–100.0)
+Received date,300,97.0 (94.4–98.4),9,100.0 (98.7–100.0)
+Test start date,300,100.0 (98.7–100.0),0,100.0 (98.7–100.0)
+Report date,300,96.0 (93.1–97.7),12,100.0 (98.7–100.0)
+Specimen category,300,99.3 (97.6–99.8),2,100.0 (98.7–100.0)
+Result category,300,94.0 (90.7–96.2),0,94.0 (90.7–96.2)
+HGNC ID of the gene,254,100.0 (98.5–100.0),0,100.0 (98.5–100.0)
+"HGNC ID of the gene, approved symbol",218,100.0 (98.3–100.0),0,100.0 (98.3–100.0)
+"HGNC ID of the gene, older symbol",10,100.0 (72.2–100.0),0,100.0 (72.2–100.0)
+MONDO ID of the condition,254,96.9 (93.9–98.4),8,100.0 (98.5–100.0)
+ClinVar ID of the variant,211,100.0 (98.2–100.0),0,100.0 (98.2–100.0)

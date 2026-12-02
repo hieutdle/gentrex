@@ -1,0 +1,16 @@
+,v1
+Reports,300
+Negative reports,91
+Multi-variant reports,56
+Pages,1682
+"Pages per report, median",6 (IQR 4–7; max 11)
+"Words per report, median",1790 (IQR 1372–2180)
+Variants,265
+Genes,89
+Conditions,90
+Clinical features,758
+Planted distractors,490
+Stated values,8565
+Templates,21
+Challenges,8
+Rewritten during generation,17

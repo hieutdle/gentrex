@@ -1,0 +1,10 @@
+\begin{tabular}{llllllllll}
+\toprule
+ & Model & GPUs & Seconds per report & Pages per minute & Request, median s (90th percentile) & Requests per report & Tokens read per report & Tokens written per report & Model loading, s \\
+\midrule
+native & google/gemma-4-26B-A4B-it & 1 & 1.170000 & 148 & 4.59 (6.78) & 1.000000 & 4530 & 487 &  \\
+native, no select & google/gemma-4-26B-A4B-it & 1 & 1.280000 & 264 & 4.89 (7.29) & 1.000000 & 5827 & 489 & 205.000000 \\
+scan & google/gemma-4-26B-A4B-it & 1 & 1.190000 & 141 & 4.72 (6.95) & 1.000000 & 4958 & 482 &  \\
+fax & google/gemma-4-26B-A4B-it & 1 & 1.170000 & 143 & 4.66 (6.82) & 1.000000 & 4873 & 481 &  \\
+\bottomrule
+\end{tabular}

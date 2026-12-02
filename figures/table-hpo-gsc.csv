@@ -1,0 +1,6 @@
+,"Top-1, %","Top-1 (rephrased), %","Top-5, %","Top-10, %",Top-1 p vs. default,ms / feature
+SapBERT + EmbeddingGemma 2 (Gentrex default),67.1,53.8,86.0,90.6,baseline,38.0
+SapBERT alone,64.5,50.0,83.8,87.8,p=0.004,12.2
+EmbeddingGemma 2 (SentenceSimilarity prompt),63.5,48.4,81.9,88.1,p<0.001,22.6
+EmbeddingGemma 2 (no prompt),62.6,47.1,79.7,85.3,p<0.001,21.3
+SapBERT + EmbeddingGemma 2 + BM25,57.5,39.5,75.9,80.4,p<0.001,

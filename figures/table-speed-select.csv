@@ -1,0 +1,4 @@
+,Model,GPUs,Seconds per report,Pages per minute,Requests per report,Tokens read per report,Tokens written per report,"Model loading, s"
+native,google/gemma-4-26B-A4B-it,1,0.13,2581,16.8,9694,17,240.1
+scan,google/gemma-4-26B-A4B-it,1,0.14,2438,16.8,11314,17,235.0
+fax,google/gemma-4-26B-A4B-it,1,0.14,2461,16.8,11067,17,215.0

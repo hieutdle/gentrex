@@ -208,8 +208,9 @@ def test_example_report_prefers_dropped_page_with_variant(monkeypatch):
     assert benchruns.example_report(run) == "SYN-0002"
 
 
-def test_presentation_notebook_runs_all_cells(tmp_path, monkeypatch):
-    """Every code cell in presentation.ipynb runs cleanly on a scored run."""
+@pytest.mark.parametrize("name", ["presentation.ipynb", "meeting.ipynb"])
+def test_presentation_notebook_runs_all_cells(name, tmp_path, monkeypatch):
+    """Every code cell of both notebooks runs cleanly on a scored run."""
     scores, errors = _run(tmp_path)
     folder = tmp_path / "results" / "gentrex-bench" / "20261118-120000"
     folder.mkdir(parents=True)
@@ -223,14 +224,15 @@ def test_presentation_notebook_runs_all_cells(tmp_path, monkeypatch):
     monkeypatch.setattr(benchruns.plt, "show", lambda: None)
 
     notebook = benchruns.json.loads(
-        (_ROOT / "presentation.ipynb").read_text(encoding="utf-8")
+        (_ROOT / name).read_text(encoding="utf-8")
     )
     namespace = {}
     for cell in notebook["cells"]:
         if cell["cell_type"] == "code":
             exec("".join(cell["source"]), namespace)
 
-    assert "chosen" in namespace and "files" in namespace
+    assert "chosen" in namespace
+    assert name == "meeting.ipynb" or "files" in namespace
     assert (tmp_path / "figures" / "table-main.csv").is_file()
 
 

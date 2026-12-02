@@ -99,7 +99,7 @@ The first release.
   that they are about as long as the public sample reports.
 - `gentrex extract` uses Gemma 4 26B-A4B, the model of `gentrex select`,
   in place of Gemma 4 31B. One model server on one GPU with 80 GB then does
-  for both commands. A request holds 16,384 tokens instead of 32,768.
+  for both commands.
 - `evaluation/minerva/run_pipeline.lsf` asks for one GPU instead of two.
 - `gentrex-bench/run.py` finds each command's run by the folder it read, so
   that jobs in the same Gentrex folder don't mix up their runs.

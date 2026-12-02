@@ -1,0 +1,4 @@
+,Stated,Found,Missed,Extra,of which made up,of which a distractor,"Precision, %","Recall, %","F1, %"
+Variants,265,254,11,61,29,32,80.6,95.9,87.6
+Clinical features,758,704,54,63,53,10,91.8,92.9,92.3
+HPO terms of the features,758,745,13,25,,,96.8,98.3,97.5

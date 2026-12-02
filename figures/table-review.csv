@@ -1,0 +1,5 @@
+,Reports flagged,"Workload avoided, %",of which wrong,"Precision, %","Recall, %","Unflagged accuracy, %"
+HGVS that isn't valid,6,98.0,1,16.7,1.4,75.8
+Copied value not in the pages,12,96.0,3,25.0,4.2,76.0
+Result and classifications disagree,11,96.3,11,100.0,15.3,78.9
+Any check,29,90.3,15,51.7,20.8,79.0

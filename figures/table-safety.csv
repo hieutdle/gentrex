@@ -1,0 +1,5 @@
+,"P/LP variant recall, %","P/LP clinical recall, %","Actionable ACMG F1, %","ACMG macro-F1, %","Overall result macro-F1, %","Negative-report specificity, %","False-positive variant rate, %","Hallucination rate, %",Distractor entities copied
+native,98.0,98.0,98.0,74.2,95.7,54.9,41.8,1.0,42
+"native, no select",97.4,96.7,98.0,74.2,95.5,54.9,41.8,1.0,47
+scan,98.0,98.0,98.0,74.2,99.7,62.6,37.4,0.9,43
+fax,97.4,97.4,97.7,98.8,99.3,64.8,35.2,0.8,43

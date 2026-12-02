@@ -1729,6 +1729,96 @@ def stages_figure(chosen: dict[str, dict[str, Any]]) -> None:
     _save_figure(figure, "figure-stages")
 
 
+def time_figure(chosen: dict[str, dict[str, Any]]) -> None:
+    """Draws the seconds that each command takes per report, in each setup."""
+    if not chosen:
+        print("No runs to show.")
+        return
+    colors = {**_STAGES, "normalize": "#eda100"}
+    figure, ax = plt.subplots(figsize=(_WIDTH, 0.36 * len(chosen) + 1.1))
+    totals = []
+    for position, run in enumerate(chosen.values()):
+        performance, start = run["performance"], 0.0
+        for command, color in colors.items():
+            seconds = performance["commands"].get(command, {}).get("seconds") or 0
+            seconds /= performance["files"] or 1
+            ax.barh(
+                position,
+                seconds,
+                left=start,
+                height=0.5,
+                color=color,
+                edgecolor=_SURFACE,
+                linewidth=1.5,
+                label=f"gentrex {command}" if position == 0 else None,
+            )
+            start += seconds
+        totals.append(start)
+        ax.text(start, position, f"  {start:.1f}", va="center", fontsize=8)
+    ax.set_yticks(range(len(chosen)), list(chosen))
+    ax.set_ylim(len(chosen) - 0.5, -0.5)
+    ax.set_xlim(0, max(max(totals), 1) * 1.15)
+    ax.set_xlabel("Seconds per report")
+    ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncols=4, handlelength=1.2)
+    figure.tight_layout()
+    _save_figure(figure, "figure-time")
+
+
+def _seconds_at(run: dict[str, Any], concurrency: int, gain: float) -> float:
+    """Returns the predicted seconds per report with more requests at a time.
+
+    Only the OCR of gentrex transcribe and gentrex extract send fewer
+    requests at a time than `concurrency`. Each doubling of their requests
+    is taken to multiply their speed by `gain`.
+    """
+    performance, total = run["performance"], 0.0
+    for command, measured in performance["commands"].items():
+        settings = run["runs"][command].get("settings") or {}
+        now = {
+            "transcribe": (settings.get("ocr") or {}).get("concurrency")
+            if measured.get("requests")
+            else None,
+            "extract": settings.get("concurrency"),
+        }.get(command)
+        doublings = math.log2(concurrency / now) if now and now < concurrency else 0
+        total += measured["seconds"] / gain**doublings
+    return total / (performance["files"] or 1)
+
+
+def scale_table(
+    chosen: dict[str, dict[str, Any]], concurrency: int = 16, gain: float = 1.6
+) -> pd.DataFrame:
+    """Returns how long each setup would take for more reports.
+
+    The time of the run is scaled in proportion to the number of reports,
+    and divided by the number of GPUs. Loading the models is left out. The
+    last column is a prediction that no run has measured.
+
+    Args:
+        chosen: The run of each setup.
+        concurrency: The requests at a time of the prediction.
+        gain: How much faster a command gets when its requests at a time
+            double. 2 would be no loss from sharing the GPU.
+    """
+    rows = {}
+    for setup, run in chosen.items():
+        performance = run["performance"]
+        seconds = sum(c["seconds"] for c in performance["commands"].values())
+        hours = seconds / (performance["files"] or 1) / 3600
+        predicted = _seconds_at(run, concurrency, gain) / 3600
+        rows[setup] = {
+            "Seconds per report": round(hours * 3600, 1),
+            "1,000 reports, 1 GPU": f"{hours * 1e3:.1f} hours",
+            "1 million reports, 10 GPUs": (
+                f"{hours * 1e5:,.0f} hours ({hours * 1e5 / 24:.1f} days)"
+            ),
+            f"The same with {concurrency} requests at a time, predicted": (
+                f"{predicted * 1e5:,.0f} hours ({predicted * 1e5 / 24:.1f} days)"
+            ),
+        }
+    return _save_table(pd.DataFrame(rows, dtype=object).T, "table-scale")
+
+
 def _sections(ax, sections: dict[str, dict[str, Any]], draw) -> None:
     """Draws rows in titled sections on one axis, top to bottom.
 
